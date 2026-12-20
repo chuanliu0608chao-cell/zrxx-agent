@@ -116,6 +116,16 @@ class BuildDefaultAssetsTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 BUILD.copy_wakenet_model(str(src), str(Path(directory) / "out"), "esp32c3")
 
+    def test_passport_character_collection_is_local_and_replaceable(self):
+        path = BUILD.get_emoji_collection_path("passport-character", "/unused-noto-fonts", str(ROOT))
+        self.assertEqual(path, str(ROOT / "main" / "assets" / "character"))
+        character = Path(path) / "character.png"
+        self.assertTrue(character.is_file(), "placeholder character.png must ship in the repo")
+        self.assertGreater(character.stat().st_size, 0)
+
+        cmake = (ROOT / "main" / "CMakeLists.txt").read_text(encoding="utf-8")
+        self.assertIn("set(DEFAULT_EMOJI_COLLECTION passport-character)", cmake)
+
     def test_esp_hi_emoji_pack_matches_runtime_assets(self):
         """ESP-HI must only pack AAF files that emoji_display actually loads."""
         cmake = (ROOT / "main" / "CMakeLists.txt").read_text(encoding="utf-8")

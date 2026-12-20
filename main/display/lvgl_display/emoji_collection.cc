@@ -2,6 +2,8 @@
 
 #include <esp_log.h>
 
+#include <cstring>
+
 #define TAG "EmojiCollection"
 
 void EmojiCollection::AddEmoji(const std::string& name, LvglImage* image) {
@@ -12,6 +14,14 @@ const LvglImage* EmojiCollection::GetEmojiImage(const char* name) {
     auto it = emoji_collection_.find(name);
     if (it != emoji_collection_.end()) {
         return it->second;
+    }
+
+    // A single replaceable character image can stand in for every emotion.
+    if (name == nullptr || std::strcmp(name, "character") != 0) {
+        auto fallback = emoji_collection_.find("character");
+        if (fallback != emoji_collection_.end()) {
+            return fallback->second;
+        }
     }
 
     ESP_LOGW(TAG, "Emoji not found: %s", name);

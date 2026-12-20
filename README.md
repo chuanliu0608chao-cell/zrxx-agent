@@ -2,6 +2,8 @@
 
 This repository contains a copy of the official firmware from [FoloToy/folo-ai-passport-xiaozhi](https://github.com/FoloToy/folo-ai-passport-xiaozhi) at commit `e9e6d5bfc2b7312144dd8b302e2e93e014837ebf` (`main`). The MIT license is preserved in [`LICENSE`](LICENSE). Origin details are also recorded in [`NOTICE`](NOTICE).
 
+The learning-assistant branch keeps the device on the official Xiaozhi cloud and shows a replaceable original placeholder character from [`main/assets/character/character.png`](main/assets/character/character.png). Replace that PNG to change the on-screen character. Screen elements are listed in [`docs/learning-assistant-screen.md`](docs/learning-assistant-screen.md). Voice is configured later in the Xiaozhi console; this firmware does not embed a cloned voice.
+
 This distribution intentionally contains only the FoloToy AI Passport (ESP32-C3) board implementation. The XiaoZhi core is based on v2.5.0 and the board definition follows the official [FoloToy AI Passport BSP](https://github.com/FoloToy/ai-passport).
 
 (English | [中文](README_zh.md) | [日本語](README_ja.md))
