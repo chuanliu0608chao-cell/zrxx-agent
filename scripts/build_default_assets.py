@@ -775,8 +775,20 @@ def get_emoji_collection_path(default_emoji_collection, noto_fonts_path, project
     Supports:
     - PNG emoji collections from noto-fonts (e.g., noto-color-emoji_32)
     - Otto GIF emoji collection (otto-gif)
+    - Local Passport placeholder character collection (passport-character)
     """
     if not default_emoji_collection:
+        return None
+
+    # Local replaceable character pack used by the learning-assistant firmware.
+    if default_emoji_collection == 'passport-character':
+        if project_root:
+            character_path = os.path.join(project_root, 'main', 'assets', 'character')
+            if os.path.exists(character_path):
+                return character_path
+            print(f"Warning: Passport character directory not found: {character_path}")
+            return None
+        print("Warning: project_root not provided, cannot locate passport-character collection")
         return None
     
     # Special handling for otto-gif collection
